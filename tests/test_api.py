@@ -181,6 +181,11 @@ import app.main as main_module
 
 
 def test_chat_blocks_llm_identity(monkeypatch):
+    monkeypatch.setattr(
+    main_module,
+    "save_chat_entry",
+    lambda **kwargs: None,
+        )
     def should_not_be_called(prompt):
         raise AssertionError(
             "AI API should not be called for blocked questions"
@@ -212,7 +217,11 @@ def test_chat_blocks_llm_identity(monkeypatch):
 
 def test_chat_blocks_semantic_match(monkeypatch):
     from app import main
-
+    monkeypatch.setattr(
+    main_module,
+    "save_chat_entry",
+    lambda **kwargs: None,
+    )
     def fake_semantic_check(message):
         return ("model_identity", 0.91)
 
@@ -244,7 +253,11 @@ def test_chat_blocks_semantic_match(monkeypatch):
 
 def test_chat_fails_closed_when_semantic_check_fails(monkeypatch):
     from app import main
-
+    monkeypatch.setattr(
+    main_module,
+    "save_chat_entry",
+    lambda **kwargs: None,
+)
     def failing_semantic_check(message):
         raise RuntimeError("Simulated embedding failure")
 

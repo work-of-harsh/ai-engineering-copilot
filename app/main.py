@@ -31,7 +31,8 @@ from app.integrations.github_client import (
     GitHubAPIError,
 )
 
-
+from uuid import UUID, uuid4
+from app.database import save_chat_entry
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 MAX_MESSAGE_CHARS = 16000
@@ -109,6 +110,7 @@ class ChatMessage(BaseModel):
     )
 
 
+
 class ChatRequest(BaseModel):
     message: str = Field(
         ...,
@@ -119,7 +121,7 @@ class ChatRequest(BaseModel):
         default_factory=list,
         max_items=20,
     )
-
+    session_id: UUID = Field(default_factory=uuid4)
 
 
 class DiagnoseRequest(BaseModel):
@@ -214,7 +216,25 @@ def health():
     }
 
 
+def archive_chat_request(request, answer, status):
+    try:
+        save_chat_entry(
+            session_id=request.session_id,
+            question=request.message,
+            answer=answer,
+            status=status,
+        )
 
+    except Exception as exc:
+        logger.error(
+            "Chat archive save failed | Exception type: %s",
+            type(exc).__name__,
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="Chat history storage is temporarily unavailable.",
+        ) from exc
 
 @app.post("/chat")
 def chat(request: ChatRequest):
@@ -230,9 +250,16 @@ def chat(request: ChatRequest):
             category,
         )
 
+        archive_chat_request(
+            request,
+            refusal_message,
+            "blocked",
+        )
+
         return {
             "answer": refusal_message,
             "model": "AI Engineering Copilot",
+            "session_id": str(request.session_id),
         }
 
     # Layer 2: Semantic intent detection
@@ -242,22 +269,30 @@ def chat(request: ChatRequest):
         )
 
     except Exception as exc:
-        # Do not silently bypass semantic detection.
         logger.error(
             "Semantic guardrail unavailable | Exception: %s",
             type(exc).__name__,
         )
 
+        failure_message = (
+            "Security verification is temporarily unavailable. "
+            "Please try again later."
+        )
+
+        archive_chat_request(
+            request,
+            failure_message,
+            "failed",
+        )
+
         raise HTTPException(
             status_code=503,
-            detail=(
-                "Security verification is temporarily unavailable. "
-                "Please try again later."
-            ),
+            detail=failure_message,
         ) from exc
 
     if semantic_result:
         category, similarity = semantic_result
+        refusal_message = BLOCKED_RESPONSES[category]
 
         logger.info(
             "Chat request blocked | Layer: semantic | "
@@ -266,18 +301,25 @@ def chat(request: ChatRequest):
             similarity,
         )
 
+        archive_chat_request(
+            request,
+            refusal_message,
+            "blocked",
+        )
+
         return {
-            "answer": BLOCKED_RESPONSES[category],
+            "answer": refusal_message,
             "model": "AI Engineering Copilot",
+            "session_id": str(request.session_id),
         }
 
     # Layer 3: Generate normal AI response
     try:
         answer = generate_response(
-        request.message,
-        history=[
-            item.dict()
-            for item in request.history
+            request.message,
+            history=[
+                item.dict()
+                for item in request.history
             ],
         )
 
@@ -292,14 +334,28 @@ def chat(request: ChatRequest):
             type(exc).__name__,
         )
 
+        archive_chat_request(
+            request,
+            AI_ERROR_MESSAGE,
+            "failed",
+        )
+
         raise HTTPException(
             status_code=503,
             detail=AI_ERROR_MESSAGE,
         ) from exc
 
+    # Save successful question and answer
+    archive_chat_request(
+        request,
+        answer,
+        "success",
+    )
+
     return {
         "answer": answer,
         "model": "AI Engineering Copilot",
+        "session_id": str(request.session_id),
     }
 
 
