@@ -517,7 +517,46 @@ const clearButton = document.getElementById("clear-button");
 const characterCount = document.getElementById("character-count");
 
 const CHAT_HISTORY_KEY = "ai_engineering_copilot_chat_history";
+const CHAT_SESSION_ID_KEY = "ai_engineering_copilot_session_id";
+
 let chatHistory = [];
+
+function createSessionId() {
+    if (window.crypto && window.crypto.randomUUID) {
+        return window.crypto.randomUUID();
+    }
+
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
+        /[xy]/g,
+        function (character) {
+            const random = Math.random() * 16 | 0;
+            const value = character === "x"
+                ? random
+                : (random & 0x3 | 0x8);
+
+            return value.toString(16);
+        }
+    );
+}
+
+function getOrCreateSessionId() {
+    let sessionId = sessionStorage.getItem(
+        CHAT_SESSION_ID_KEY
+    );
+
+    if (!sessionId) {
+        sessionId = createSessionId();
+
+        sessionStorage.setItem(
+            CHAT_SESSION_ID_KEY,
+            sessionId
+        );
+    }
+
+    return sessionId;
+}
+
+let chatSessionId = getOrCreateSessionId();
 
 function saveChatHistory() {
     try {
@@ -671,11 +710,12 @@ async function sendMessage(message) {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                message: message,
-                history: previousHistory.filter(function (item) {
-                    return item.content.length <= 4000;
-                })
-            })
+			message: message,
+			session_id: chatSessionId,
+			history: previousHistory.filter(function (item) {
+			return item.content.length <= 4000;
+				})
+			})
         });
 
         const data = await response.json();
@@ -759,6 +799,13 @@ clearButton.addEventListener("click", function () {
     chatHistory = [];
 
     sessionStorage.removeItem(CHAT_HISTORY_KEY);
+
+    chatSessionId = createSessionId();
+
+    sessionStorage.setItem(
+        CHAT_SESSION_ID_KEY,
+        chatSessionId
+    );
 
     showWelcomeMessage();
 

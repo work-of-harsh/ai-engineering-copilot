@@ -1,0 +1,198 @@
+﻿Diagnose log at 2026-12-01T03:56:30Z
+
+AppPath: C:\Program Files\Git Credential Manager\git-credential-manager.exe
+InstallDir: C:\Program Files\Git Credential Manager\
+Version: 2.9.1+6760f0ef069c994aa2bb1d703fb374986ee82a3e
+
+------------
+Diagnostic: Environment
+Skipped: False
+Success: True
+Exception: None
+Log:
+OSType: Windows
+OSVersion: 6.1 (build 7601)
+Reading environment variables... OK
+ Variables:
+SystemDrive=C:
+ProgramFiles(x86)=C:\Program Files (x86)
+OPENAI_API_KEY=your_api_key_here
+ProgramW6432=C:\Program Files
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 78 Stepping 3, GenuineIntel
+TMP=C:\Users\Lenovo\AppData\Local\Temp
+PROCESSOR_ARCHITECTURE=AMD64
+_OLD_VIRTUAL_PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\node js\node j;C:\Users\Lenovo\AppData\Local\Programs\Python\Python37\Scripts;C:\Users\Lenovo\AppData\Local\Programs\Python\Python37;C:\Users\Lenovo\AppData\Local\Programs\Python\Python38;C:\Users\Lenovo\AppData\Local\Programs\Python\Python38\Scripts;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;C:\Program Files\MongoDB\Server\4.2\bin;C:\Program Files\Java\jdk-21\bin;C:\Users\Lenovo\eclipse-workspace\apache-maven-3.9.9\bin;C:\Program Files\MongoDB\Server\4.2\bin;C:\Users\Lenovo\AppData\Local\Programs\Python\Python37;C:\Users\Lenovo\AppData\Local\Programs\Python\Python37\Scripts;C:\Users\Lenovo\AppData\Local\Programs\Python\Python38;C:\Users\Lenovo\AppData\Local\Programs\Python\Python38\Scripts;C:\Users\Lenovo;C:\Users\Lenovo\.dotnet\tools;C:\Users\Lenovo\eclipse-workspace\apache-maven-3.9.9\bin
+Path=C:\ai-projects\ai-engineering-copilot\.venv\Scripts;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\node js\node j;C:\Users\Lenovo\AppData\Local\Programs\Python\Python37\Scripts;C:\Users\Lenovo\AppData\Local\Programs\Python\Python37;C:\Users\Lenovo\AppData\Local\Programs\Python\Python38;C:\Users\Lenovo\AppData\Local\Programs\Python\Python38\Scripts;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;C:\Program Files\MongoDB\Server\4.2\bin;C:\Program Files\Java\jdk-21\bin;C:\Users\Lenovo\eclipse-workspace\apache-maven-3.9.9\bin;C:\Program Files\MongoDB\Server\4.2\bin;C:\Users\Lenovo\AppData\Local\Programs\Python\Python37;C:\Users\Lenovo\AppData\Local\Programs\Python\Python37\Scripts;C:\Users\Lenovo\AppData\Local\Programs\Python\Python38;C:\Users\Lenovo\AppData\Local\Programs\Python\Python38\Scripts;C:\Users\Lenovo;C:\Users\Lenovo\.dotnet\tools;C:\Users\Lenovo\eclipse-workspace\apache-maven-3.9.9\bin
+PyCharm Community Edition=C:\Program Files\JetBrains\PyCharm Community Edition 2021.1.3\bin;
+PROCESSOR_REVISION=4e03
+TEMP=C:\Users\Lenovo\AppData\Local\Temp
+USERPROFILE=C:\Users\Lenovo
+LOGONSERVER=\\LENOVO-PC
+NODE_SKIP_PLATFORM_CHECK=1
+pip=C:\Users\Lenovo\AppData\Local\Programs\Python\Python38\Scripts
+SystemRoot=C:\Windows
+_OLD_VIRTUAL_PROMPT=$P$G
+FP_NO_HOST_CHECK=NO
+CommonProgramFiles=C:\Program Files\Common Files
+ProgramData=C:\ProgramData
+windows_tracing_logfile=C:\BVTBin\Tests\installpackage\csilogfile.log
+HOMEPATH=\Users\Lenovo
+COMPUTERNAME=LENOVO-PC
+MAVEN_BIN=C:\Users\Lenovo\eclipse-workspace\apache-maven-3.9.9\bin\bin
+ALLUSERSPROFILE=C:\ProgramData
+CommonProgramW6432=C:\Program Files\Common Files
+USERNAME=Lenovo
+windows_tracing_flags=3
+__PSLockDownPolicy=0
+MAVEN_HOME=C:\Users\Lenovo\eclipse-workspace\apache-maven-3.9.9\bin
+SESSIONNAME=Console
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+HOMEDRIVE=C:
+windir=C:\Windows
+GIT_TRACE2_PARENT_SID=cf706eaf-e4f0-48a8-b925-fc7a602360b3
+NUMBER_OF_PROCESSORS=4
+OS=Windows_NT
+NODE_PATH=C:\node js\node j\node_modules
+ProgramFiles=C:\Program Files
+ComSpec=C:\Windows\system32\cmd.exe
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+PSModulePath=C:\Windows\system32\WindowsPowerShell\v1.0\Modules\
+JAVA_HOME=C:\Program Files\Java\jdk-21
+PROMPT=(.venv) $P$G
+APPDATA=C:\Users\Lenovo\AppData\Roaming
+USERDOMAIN=Lenovo-PC
+PROCESSOR_LEVEL=6
+VIRTUAL_ENV=C:\ai-projects\ai-engineering-copilot\.venv
+LOCALAPPDATA=C:\Users\Lenovo\AppData\Local
+PUBLIC=C:\Users\Public
+
+
+------------
+Diagnostic: File system
+Skipped: False
+Success: True
+Exception: None
+Log:
+Temporary directory is 'C:\Users\Lenovo\AppData\Local\Temp\'...
+Checking basic file I/O...
+Writing to temporary file 'C:\Users\Lenovo\AppData\Local\Temp\12d94630b6967f28aefdbd49'... OK
+Reading from temporary file 'C:\Users\Lenovo\AppData\Local\Temp\12d94630b6967f28aefdbd49'... OK
+Deleting temporary file 'C:\Users\Lenovo\AppData\Local\Temp\12d94630b6967f28aefdbd49'... OK
+Testing IFileSystem instance...
+UserHomePath: C:\Users\Lenovo
+UserDataDirectoryPath: C:\Users\Lenovo\.gcm
+GetCurrentDirectory(): C:\ai-projects\ai-engineering-copilot
+
+------------
+Diagnostic: Networking
+Skipped: False
+Success: True
+Exception: None
+Log:
+Checking networking and HTTP stack...
+Creating HTTP client... OK
+IsNetworkAvailable: True
+Sending HEAD request to http://example.com... OK
+Sending HEAD request to https://example.com... OK
+Acquiring free TCP port... OK
+Testing local HTTP loopback connections...
+Creating new HTTP listener for http://localhost:1298/... OK
+Waiting for loopback connection... OK
+Writing response... OK
+Waiting for response data... OK
+Loopback connection data OK
+
+------------
+Diagnostic: Git
+Skipped: False
+Success: True
+Exception: None
+Log:
+Getting Git version... OK
+Git version is '2.43.0.windows.1'
+Locating current repository...Git repository at 'C:/ai-projects/ai-engineering-copilot/.git'
+ OK
+Listing all Git configuration... OK
+Git configuration:
+file:C:/Program Files/Git/etc/gitconfig	diff.astextplain.textconv=astextplain
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.required=true
+file:C:/Program Files/Git/etc/gitconfig	http.sslbackend=openssl
+file:C:/Program Files/Git/etc/gitconfig	http.sslcainfo=C:/Program Files/Git/mingw64/etc/ssl/certs/ca-bundle.crt
+file:C:/Program Files/Git/etc/gitconfig	core.autocrlf=true
+file:C:/Program Files/Git/etc/gitconfig	core.fscache=true
+file:C:/Program Files/Git/etc/gitconfig	core.symlinks=false
+file:C:/Program Files/Git/etc/gitconfig	pull.rebase=false
+file:C:/Program Files/Git/etc/gitconfig	credential.https://dev.azure.com.usehttppath=true
+file:C:/Program Files/Git/etc/gitconfig	init.defaultbranch=master
+file:C:/Users/Lenovo/.gitconfig	user.email=hvsingh18@gmil.com
+file:C:/Users/Lenovo/.gitconfig	user.name=work-of-harsh
+file:C:/Users/Lenovo/.gitconfig	credential.helper=!"C:/Program Files/Git Credential Manager/git-credential-manager.exe"
+file:.git/config	core.repositoryformatversion=0
+file:.git/config	core.filemode=false
+file:.git/config	core.bare=false
+file:.git/config	core.logallrefupdates=true
+file:.git/config	core.symlinks=false
+file:.git/config	core.ignorecase=true
+file:.git/config	remote.origin.url=https://github.com/work-of-harsh/ai-engineering-copilot.git
+file:.git/config	remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+file:.git/config	branch.master.remote=origin
+file:.git/config	branch.master.merge=refs/heads/master
+file:.git/config	user.email=Your GitHub Verified Email
+file:.git/config	branch.feature/github-pr-automation.remote=origin
+file:.git/config	branch.feature/github-pr-automation.merge=refs/heads/feature/github-pr-automation
+file:.git/config	branch.feature/dedicated-chat-ui.remote=origin
+file:.git/config	branch.feature/dedicated-chat-ui.merge=refs/heads/feature/dedicated-chat-ui
+file:.git/config	branch.feature/ai-chit-chat-branding.remote=origin
+file:.git/config	branch.feature/ai-chit-chat-branding.merge=refs/heads/feature/ai-chit-chat-branding
+
+
+------------
+Diagnostic: Credential storage
+Skipped: False
+Success: True
+Exception: None
+Log:
+ICredentialStore instance is of type: CredentialStore
+Writing test credential... OK
+Reading test credential... OK
+Deleting test credential... OK
+
+------------
+Diagnostic: Microsoft authentication (AAD/MSA)
+Skipped: False
+Success: True
+Exception: None
+Log:
+Broker is not enabled.
+Gathering MSAL token cache data... OK
+CacheDirectory: C:\Users\Lenovo\AppData\Local\.IdentityService
+CacheFileName: msal.cache
+CacheFilePath: C:\Users\Lenovo\AppData\Local\.IdentityService\msal.cache
+Creating cache helper... OK
+Verifying MSAL token cache persistence... OK
+
+------------
+Diagnostic: GitHub API
+Skipped: False
+Success: False
+Exception:
+System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at GitHub.GitHubRestApi.<GetMetaInfoAsync>d__5.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at GitHub.Diagnostics.GitHubApiDiagnostic.<RunInternalAsync>d__2.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at GitCredentialManager.Diagnostics.Diagnostic.<RunAsync>d__6.MoveNext()
+Log:
+Using 'https://github.com/' as API target.
+Querying '/meta' endpoint...
