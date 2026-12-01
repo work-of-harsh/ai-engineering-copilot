@@ -274,3 +274,126 @@ def test_chat_fails_closed_when_semantic_check_fails(monkeypatch):
 
     assert response.status_code == 503
     assert "security verification" in response.json()["detail"].lower()
+
+
+
+def test_chat_archives_successful_conversation(monkeypatch):
+    saved_entries = []
+    received_history = []
+
+    def fake_save_chat_entry(**kwargs):
+        saved_entries.append(kwargs)
+
+    def fake_semantic_check(message):
+        return None
+
+    def fake_generate_response(prompt, history=None):
+        received_history.extend(history or [])
+        return "Python is a programming language."
+
+    monkeypatch.setattr(
+        main_module, "save_chat_entry", fake_save_chat_entry
+    )
+    monkeypatch.setattr(
+        main_module, "check_chat_message", lambda message: None
+    )
+    monkeypatch.setattr(
+        main_module, "check_semantic_guardrail", fake_semantic_check
+    )
+    monkeypatch.setattr(
+        main_module, "generate_response", fake_generate_response
+    )
+
+    session_id = "12345678-1234-4234-8234-123456789012"
+
+    response = client.post(
+        "/chat",
+        json={
+            "message": "Explain Python.",
+            "session_id": session_id,
+            "history": [
+                {"role": "user", "content": "Hello"},
+                {"role": "assistant", "content": "Hi"},
+            ],
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["answer"] == "Python is a programming language."
+
+    assert len(saved_entries) == 1
+    assert saved_entries[0]["question"] == "Explain Python."
+    assert saved_entries[0]["answer"] == "Python is a programming language."
+    assert saved_entries[0]["status"] == "success"
+    assert str(saved_entries[0]["session_id"]) == session_id
+
+    # Gemini receives browser history, not database history.
+    assert len(received_history) == 2
+
+
+def test_chat_archives_blocked_conversation(monkeypatch):
+    saved_entries = []
+
+    monkeypatch.setattr(
+        main_module,
+        "save_chat_entry",
+        lambda **kwargs: saved_entries.append(kwargs),
+    )
+    monkeypatch.setattr(
+        main_module,
+        "check_chat_message",
+        lambda message: (
+            "model_identity",
+            "I cannot provide that information.",
+        ),
+    )
+
+    response = client.post(
+        "/chat",
+        json={"message": "Who are you?"},
+    )
+
+    assert response.status_code == 200
+    assert len(saved_entries) == 1
+    assert saved_entries[0]["question"] == "Who are you?"
+    assert saved_entries[0]["answer"] == "I cannot provide that information."
+    assert saved_entries[0]["status"] == "blocked"
+
+
+def test_chat_archives_failed_conversation(monkeypatch):
+    saved_entries = []
+
+    monkeypatch.setattr(
+        main_module,
+        "save_chat_entry",
+        lambda **kwargs: saved_entries.append(kwargs),
+    )
+    monkeypatch.setattr(
+        main_module,
+        "check_chat_message",
+        lambda message: None,
+    )
+    monkeypatch.setattr(
+        main_module,
+        "check_semantic_guardrail",
+        lambda message: None,
+    )
+
+    def fake_generate_response(prompt, history=None):
+        raise RuntimeError("Simulated AI failure")
+
+    monkeypatch.setattr(
+        main_module,
+        "generate_response",
+        fake_generate_response,
+    )
+
+    response = client.post(
+        "/chat",
+        json={"message": "Explain Python."},
+    )
+
+    assert response.status_code == 503
+    assert len(saved_entries) == 1
+    assert saved_entries[0]["question"] == "Explain Python."
+    assert saved_entries[0]["status"] == "failed"
